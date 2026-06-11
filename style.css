@@ -1,0 +1,239 @@
+:root{
+  --bg:#0f1117;
+  --bg-alt:#0c0e14;
+  --card:#1a1d27;
+  --accent:#7c3aed;
+  --accent-soft:#7c3aed22;
+  --accent-2:#a855f7;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+  --border:#262a37;
+  --radius:16px;
+  --shadow:0 10px 30px -10px rgba(0,0,0,.6);
+  --maxw:1120px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+section{padding:96px 24px;scroll-margin-top:72px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.accent{color:var(--accent-2)}
+
+/* ---------- NAVIGATION ---------- */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(15,17,23,.72);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.5px}
+.brand .dot{color:var(--accent-2)}
+.nav-links{display:flex;gap:8px}
+.nav-links a{
+  padding:8px 14px;border-radius:10px;color:var(--muted);
+  font-size:.93rem;font-weight:500;transition:.2s;
+}
+.nav-links a:hover{color:var(--text);background:var(--accent-soft)}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:6px}
+.burger svg{width:26px;height:26px}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:120px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;top:-20%;right:-10%;
+  width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
+  opacity:.18;filter:blur(20px);pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;bottom:-25%;left:-15%;
+  width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-2) 0%,transparent 70%);
+  opacity:.12;filter:blur(20px);pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.4fr .9fr;gap:56px;align-items:center;
+  width:100%;position:relative;z-index:2;
+}
+.eyebrow{
+  display:inline-block;color:var(--accent-2);font-weight:600;font-size:.9rem;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;
+  border:1px solid var(--accent-soft);background:var(--accent-soft);
+  padding:6px 14px;border-radius:30px;
+}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-1px}
+.hero h2{
+  font-size:clamp(1.05rem,2.5vw,1.5rem);font-weight:600;
+  color:var(--accent-2);margin-top:14px;
+}
+.hero p.bio{color:var(--muted);font-size:1.08rem;margin-top:22px;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 22px;border-radius:12px;font-weight:600;font-size:.97rem;
+  transition:.2s;cursor:pointer;border:1px solid transparent;
+}
+.btn svg{width:19px;height:19px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2);transform:translateY(-2px)}
+
+/* avatar */
+.avatar-wrap{display:flex;justify-content:center}
+.avatar{
+  width:280px;height:340px;border-radius:24px;position:relative;
+  background:linear-gradient(160deg,#1a1d27,#0c0e14);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.avatar::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(160deg,var(--accent-soft),transparent 60%);
+}
+/* === REMPLACE ce monogramme par ta photo ===
+   Dans index.html, mets une <img src="LIEN_DE_TA_PHOTO" alt="Fabio Tavolaro">
+   à la place du <div class="monogram">…</div> (URL en ligne ou base64). */
+.monogram{
+  font-size:6rem;font-weight:800;color:var(--accent-2);
+  z-index:1;letter-spacing:2px;
+  text-shadow:0 4px 30px rgba(124,58,237,.5);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.avatar-tag{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  z-index:2;background:rgba(15,17,23,.85);border:1px solid var(--border);
+  padding:6px 16px;border-radius:30px;font-size:.82rem;color:var(--muted);
+  white-space:nowrap;
+}
+.avatar-tag b{color:var(--accent-2)}
+
+/* ---------- SECTION TITLES ---------- */
+.sec-head{margin-bottom:48px}
+.sec-head .kicker{color:var(--accent-2);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.85rem}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-top:8px;letter-spacing:-.5px}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:640px}
+
+/* ---------- SKILLS ---------- */
+#competences{background:var(--bg-alt)}
+.skills{display:flex;flex-wrap:wrap;gap:14px}
+.skill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 20px;border-radius:14px;font-weight:600;
+  background:var(--card);border:1px solid var(--border);
+  transition:.2s;
+}
+.skill:hover{border-color:var(--accent-2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.skill .pip{width:10px;height:10px;border-radius:50%;background:var(--accent-2)}
+
+/* ---------- PROJECTS ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pcard{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.25s;position:relative;
+}
+.pcard:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:var(--shadow)}
+.pcard-media{
+  height:150px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#191c26,#0e1017);border-bottom:1px solid var(--border);
+  position:relative;
+}
+.pcard-media svg{width:62px;height:62px;color:var(--accent-2);opacity:.9}
+.pcard-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.ptype{
+  align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;padding:5px 11px;border-radius:30px;margin-bottom:12px;
+}
+.t-web{background:#0ea5e922;color:#38bdf8}
+.t-script{background:#22c55e22;color:#4ade80}
+.t-reseau{background:#f59e0b22;color:#fbbf24}
+.t-jeu{background:#ec489922;color:#f472b6}
+.pcard h3{font-size:1.2rem;font-weight:700}
+.pcard .role{font-size:.82rem;color:var(--accent-2);font-weight:600;margin-top:3px}
+.pcard .desc{color:var(--muted);font-size:.93rem;margin-top:12px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:.74rem;padding:4px 10px;border-radius:8px;background:#0f1117;border:1px solid var(--border);color:var(--muted)}
+.doc-badge{
+  display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  font-size:.78rem;color:var(--muted);
+}
+.pcard-actions{display:flex;gap:10px;margin-top:18px}
+.pcard-actions .btn{padding:10px 16px;font-size:.86rem;flex:1;justify-content:center}
+
+/* ---------- CONTACT ---------- */
+#contact{background:var(--bg-alt);text-align:center}
+.contact-card{
+  max-width:680px;margin:0 auto;background:var(--card);
+  border:1px solid var(--border);border-radius:20px;padding:54px 32px;
+  position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:"";position:absolute;top:-50%;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
+  opacity:.12;
+}
+.contact-card h2{font-size:2rem;font-weight:800;position:relative}
+.contact-card p{color:var(--muted);margin-top:12px;position:relative}
+.email-link{
+  display:inline-block;margin-top:24px;font-size:1.15rem;font-weight:700;
+  color:var(--accent-2);position:relative;
+}
+.email-link:hover{text-decoration:underline}
+.socials{display:flex;justify-content:center;gap:14px;margin-top:30px;position:relative}
+.soc{
+  width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);border:1px solid var(--border);transition:.2s;
+}
+.soc:hover{border-color:var(--accent-2);color:var(--accent-2);transform:translateY(-3px)}
+.soc svg{width:24px;height:24px}
+
+/* ---------- FOOTER ---------- */
+footer{
+  text-align:center;padding:32px 24px;color:var(--muted);font-size:.88rem;
+  border-top:1px solid var(--border);
+}
+footer .brand{font-size:1rem}
+
+/* ---------- SCROLL ANIMATION ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero-cta{justify-content:center}
+  .hero p.bio{margin-left:auto;margin-right:auto}
+  .avatar-wrap{order:-1}
+}
+@media(max-width:640px){
+  section{padding:72px 20px}
+  .grid{grid-template-columns:1fr}
+  .nav-links{
+    position:fixed;top:60px;right:16px;left:16px;flex-direction:column;gap:4px;
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:10px;box-shadow:var(--shadow);
+    transform:scale(.95);opacity:0;pointer-events:none;transition:.2s;transform-origin:top right;
+  }
+  .nav-links.open{transform:scale(1);opacity:1;pointer-events:auto}
+  .burger{display:block}
+}
